@@ -23,6 +23,9 @@ permissions:
   flight.command.resetall:
     description: Access to /flightparticle reset --all.
     default: op
+  fly.command.others:
+    description: /fly on|off <player>, turning flight on or off for someone else.
+    default: op
   flight.settings:
     description: Allows tuning a particle's settings instead of using its defaults.
     default: op

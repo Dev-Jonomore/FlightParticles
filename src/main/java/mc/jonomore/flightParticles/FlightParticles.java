@@ -2,6 +2,7 @@ package mc.jonomore.flightParticles;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import net.ploomsy.selfdocs.SelfDocs;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.luckperms.api.LuckPerms;
@@ -41,6 +42,13 @@ public final class FlightParticles extends JavaPlugin {
         LifecycleEvents.COMMANDS.newHandler(event -> {
           FlightParticleCommandBrigadier.register(event.registrar(), this);
           FlyCommandBrigadier.register(event.registrar());
+          // plugins/FlightParticles/docs.json for staff.ploomsy.net. The trees are generated, so
+          // they are read back from the dispatcher; names and aliases as in the @Command classes.
+          SelfDocs.of(this)
+              .describe(event.registrar(), "flightparticle", "Choose and customize your flight trail particle",
+                  "fp", "particles", "particle", "flightperms")
+              .describe(event.registrar(), "fly", "Toggle your ability to fly")
+              .write();
         })
     );
   }
